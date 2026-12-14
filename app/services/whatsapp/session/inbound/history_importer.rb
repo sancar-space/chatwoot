@@ -22,7 +22,7 @@
 #                    unless the pile answers a press of the button: then somebody is
 #                    watching the thread for exactly those rows (`announce`).
 class Whatsapp::Session::Inbound::HistoryImporter
-  include Import::HistorySettlement
+  include ::Import::HistorySettlement
 
   attr_reader :channel, :messages
 

@@ -31,7 +31,7 @@
 # level down, where the dashboard push survives, because somebody is watching the queue it
 # lands in.
 class Whatsapp::Baileys::HistoryImporter < Whatsapp::IncomingMessageBaileysService
-  include Import::HistorySettlement
+  include ::Import::HistorySettlement
 
   # All Inbound::Coverage asks of a message is when it was sent. The raw Baileys hash is
   # not a model and never will be, so it is asked through this rather than by teaching
