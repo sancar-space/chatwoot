@@ -15,6 +15,9 @@ class ScopeWhatsappGroupLeftPerInbox < ActiveRecord::Migration[7.1]
   GROUP_CONTACT = 1
 
   def up
+    # group_type column may not exist if the prerequisite migration was never applied
+    return unless column_exists?(:contacts, :group_type)
+
     left = contact_class.where(group_type: GROUP_CONTACT).where("additional_attributes ->> 'group_left' = 'true'")
     left.find_each do |contact|
       contact_inbox_class.where(contact_id: contact.id).update_all(group_left_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
