@@ -3,7 +3,8 @@ name: Publish Stella staging image
 on:
   push:
     branches:
-      - claude/vibrant-shannon-vhk03p
+      - claude/**
+      - staging/**
   workflow_dispatch:
 
 permissions:
