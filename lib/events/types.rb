@@ -34,6 +34,7 @@ module Events::Types
   TEAM_CHANGED = 'team.changed'
   CONVERSATION_TYPING_ON = 'conversation.typing_on'
   CONVERSATION_TYPING_OFF = 'conversation.typing_off'
+  CONVERSATION_RECORDING = 'conversation.recording'
   CONVERSATION_MENTIONED = 'conversation.mentioned'
 
   # message events
@@ -47,6 +48,11 @@ module Events::Types
   CONTACT_UPDATED = 'contact.updated'
   CONTACT_MERGED = 'contact.merged'
   CONTACT_DELETED = 'contact.deleted'
+  CONTACT_GROUP_SYNCED = 'contact.group_synced'
+
+  # whatsapp / provider events
+  MESSAGE_RECOVERED = 'message.recovered'
+  PROVIDER_EVENT_RECEIVED = 'provider.event_received'
 
   # contact events
   INBOX_CREATED = 'inbox.created'
