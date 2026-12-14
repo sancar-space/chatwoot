@@ -5,7 +5,7 @@
 # is written against abstract extractors, which is what this class supplies from the
 # canonical event.
 class Whatsapp::Session::Inbound::GroupResolver
-  include GroupConversationHandler
+  include ::GroupConversationHandler
 
   # What a group message handler needs to write the message.
   Result = Data.define(:group_contact_inbox, :group_contact, :sender_contact)
