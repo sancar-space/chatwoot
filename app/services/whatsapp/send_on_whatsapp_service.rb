@@ -1,3 +1,5 @@
+require_relative '../../helpers/baileys_helper'
+
 class Whatsapp::SendOnWhatsappService < Base::SendOnChannelService
   include BaileysHelper
 
