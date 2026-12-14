@@ -39,10 +39,8 @@ jobs:
           cache-to: type=gha,mode=max
           platforms: linux/amd64
 
-      - name: Restart Coolify stella-staging
+      - name: Redeploy Coolify stella-staging (pull latest image)
         run: |
-          # NOTE: /restart restarts existing containers but does NOT pull the new image.
-          # To deploy the new image, go to Coolify UI → stella-staging → Redeploy.
           curl -s -X POST \
             -H "Authorization: Bearer ${{ secrets.COOLIFY_API_KEY_FOCOH }}" \
-            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/restart"
+            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/redeploy"
