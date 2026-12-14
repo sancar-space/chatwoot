@@ -34,13 +34,32 @@ jobs:
           context: .
           file: docker/Dockerfile
           push: true
-          tags: ghcr.io/sancar-space/chatwoot:latest
+          tags: |
+            ghcr.io/sancar-space/chatwoot:latest
+            ghcr.io/sancar-space/chatwoot:sha-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           platforms: linux/amd64
 
-      - name: Redeploy Coolify stella-staging (pull latest image)
+      - name: Update Coolify image tag to force pull
+        run: |
+          SHA="${{ github.sha }}"
+          SHORT_SHA="${SHA:0:8}"
+          IMAGE="ghcr.io/sancar-space/chatwoot:sha-${SHORT_SHA}"
+          BODY="{\"image\":\"${IMAGE}\"}"
+          curl -s -X PATCH \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_API_KEY_FOCOH }}" \
+            -H "Content-Type: application/json" \
+            -d "${BODY}" \
+            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/applications/a3k3tu4cvlsmayw5hxofgxom"
+          curl -s -X PATCH \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_API_KEY_FOCOH }}" \
+            -H "Content-Type: application/json" \
+            -d "${BODY}" \
+            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/applications/nmwbjyos4ov9e0ynofntnuo2"
+
+      - name: Restart Coolify stella-staging with new image
         run: |
           curl -s -X POST \
             -H "Authorization: Bearer ${{ secrets.COOLIFY_API_KEY_FOCOH }}" \
-            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/redeploy"
+            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/restart"
