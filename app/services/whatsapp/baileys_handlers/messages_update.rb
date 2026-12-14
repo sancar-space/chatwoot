@@ -1,6 +1,6 @@
 module Whatsapp::BaileysHandlers::MessagesUpdate
   include Whatsapp::BaileysHandlers::Helpers
-  include BaileysHelper
+  include ::BaileysHelper
 
   class MessageNotFoundError < StandardError; end
 

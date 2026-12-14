@@ -4,7 +4,7 @@ module Whatsapp::BaileysHandlers::MessagesUpsert
   include Whatsapp::BaileysHandlers::Concerns::IndividualContactMessageHandler
   include Whatsapp::BaileysHandlers::Concerns::GroupEventHelper
   include Whatsapp::BaileysHandlers::Concerns::GroupStubMessageHandler
-  include BaileysHelper
+  include ::BaileysHelper
 
   private
 

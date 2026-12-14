@@ -1,5 +1,5 @@
 module Whatsapp::BaileysHandlers::Helpers # rubocop:disable Metrics/ModuleLength
-  include BaileysHelper
+  include ::BaileysHelper
   include Whatsapp::IncomingMessageServiceHelpers
 
   private

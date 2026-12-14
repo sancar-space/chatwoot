@@ -1,5 +1,5 @@
 class Whatsapp::Providers::WhatsappBaileysService < Whatsapp::Providers::BaseService # rubocop:disable Metrics/ClassLength
-  include BaileysHelper
+  include ::BaileysHelper
   include Whatsapp::BaileysRequestOptions
   include Whatsapp::TransportFailure
   include Whatsapp::CredentialCheck
