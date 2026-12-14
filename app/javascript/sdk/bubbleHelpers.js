@@ -27,26 +27,38 @@ export const setBubbleText = bubbleText => {
 
 export const createBubbleIcon = ({ className, path, target }) => {
   let bubbleClassName = `${className} woot-elements--${window.$chatwoot.position}`;
-  const bubbleIcon = document.createElementNS(
-    'http://www.w3.org/2000/svg',
-    'svg'
-  );
-  bubbleIcon.setAttributeNS(null, 'id', 'woot-widget-bubble-icon');
-  bubbleIcon.setAttributeNS(null, 'width', '24');
-  bubbleIcon.setAttributeNS(null, 'height', '24');
-  bubbleIcon.setAttributeNS(null, 'viewBox', '0 0 240 240');
-  bubbleIcon.setAttributeNS(null, 'fill', 'none');
-  bubbleIcon.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  const customIconUrl = window.$chatwoot.customBubbleIcon;
 
-  const bubblePath = document.createElementNS(
-    'http://www.w3.org/2000/svg',
-    'path'
-  );
-  bubblePath.setAttributeNS(null, 'd', path);
-  bubblePath.setAttributeNS(null, 'fill', '#FFFFFF');
+  if (customIconUrl) {
+    const bubbleImg = document.createElement('img');
+    bubbleImg.id = 'woot-widget-bubble-icon';
+    bubbleImg.src = customIconUrl;
+    bubbleImg.alt = 'Chat';
+    bubbleImg.style.cssText =
+      'width:32px;height:32px;object-fit:contain;display:block;';
+    target.appendChild(bubbleImg);
+  } else {
+    const bubbleIcon = document.createElementNS(
+      'http://www.w3.org/2000/svg',
+      'svg'
+    );
+    bubbleIcon.setAttributeNS(null, 'id', 'woot-widget-bubble-icon');
+    bubbleIcon.setAttributeNS(null, 'width', '24');
+    bubbleIcon.setAttributeNS(null, 'height', '24');
+    bubbleIcon.setAttributeNS(null, 'viewBox', '0 0 240 240');
+    bubbleIcon.setAttributeNS(null, 'fill', 'none');
+    bubbleIcon.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
 
-  bubbleIcon.appendChild(bubblePath);
-  target.appendChild(bubbleIcon);
+    const bubblePath = document.createElementNS(
+      'http://www.w3.org/2000/svg',
+      'path'
+    );
+    bubblePath.setAttributeNS(null, 'd', path);
+    bubblePath.setAttributeNS(null, 'fill', '#FFFFFF');
+
+    bubbleIcon.appendChild(bubblePath);
+    target.appendChild(bubbleIcon);
+  }
 
   if (isExpandedView(window.$chatwoot.type)) {
     const textNode = document.createElement('div');
