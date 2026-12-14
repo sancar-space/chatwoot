@@ -38,3 +38,9 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           platforms: linux/amd64
+
+      - name: Restart Coolify stella-staging
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_API_KEY_FOCOH }}" \
+            "https://server.focoh.sancar.space/api/v1/services/bbixwiay8eyn1uwqkinz4q0o/restart"
